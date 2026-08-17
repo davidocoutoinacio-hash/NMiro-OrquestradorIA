@@ -1030,19 +1030,6 @@ pub fn codeserver_embed_open(
     width: f64,
     height: f64,
 ) -> Result<crate::codeserver::CodeServerSession, String> {
-    // Diagnóstico temporário (bug de tamanho/posição do webview embutido
-    // ainda sendo isolado) — compara com o rótulo de debug equivalente no
-    // frontend (`IdeWorkspace.tsx`, `.ide-codeserver-debug`) e com o
-    // `scale_factor`/`inner_size` reais da janela abaixo.
-    eprintln!("[codeserver] embed_open recebido: x={x} y={y} width={width} height={height}");
-    if let Some(window) = app.get_window("main") {
-        eprintln!(
-            "[codeserver] janela principal: scale_factor={:?} inner_size={:?}",
-            window.scale_factor(),
-            window.inner_size(),
-        );
-    }
-
     // Webview já existe (nó ficou "VS Code completo" e só mudou de bounds,
     // ex.: voltou de tela cheia): só reancora e mostra, não reinicia o
     // processo — evita derrubar uma sessão de verdade rodando. Trocar de
@@ -1088,7 +1075,6 @@ pub fn codeserver_embed_bounds(
     width: f64,
     height: f64,
 ) {
-    eprintln!("[codeserver] embed_bounds recebido: x={x} y={y} width={width} height={height}");
     if let Some(webview) = embeds.get(&session_id) {
         let _ = webview.set_bounds(codeserver_rect(x, y, width, height));
     }
