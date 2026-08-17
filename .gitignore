@@ -1,0 +1,31 @@
+node_modules/
+dist/
+target/
+.DS_Store
+.claude/
+*.log
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+/langgraph/
+/spikes/results/
+
+# Repositórios de terceiros clonados localmente só como material de referência
+# durante o desenvolvimento (leitura de código-fonte, nunca dependência de build
+# ou de runtime — ver seção "Inspirações e código de apoio" no README). Não fazem
+# parte do produto e não devem ser versionados aqui.
+/ai-jail-master/
+/code-server-main/
+/vscode-main/
+
+# Build info gerado pelo TypeScript, não determinístico entre máquinas
+*.tsbuildinfo
+
+# Saída compilada de vite.config.ts (vite carrega o .ts diretamente; isto é
+# artefato de um tsc rodado sem outDir dedicado, nunca deveria ser versionado)
+/vite.config.js
+/vite.config.d.ts
+

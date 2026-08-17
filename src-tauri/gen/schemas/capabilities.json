@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Permissões mínimas da janela principal; nenhuma capability HTTP.","local":true,"windows":["main"],"permissions":["core:default"]}}

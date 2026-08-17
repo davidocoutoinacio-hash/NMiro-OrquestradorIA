@@ -1,0 +1,18 @@
+[package]
+name = "orq-spikes"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+portable-pty = "0.9"
+
+[[bin]]
+name = "pty-probe"
+path = "spikes/pty_probe.rs"
+
+[[bin]]
+name = "shadow-probe"
+path = "spikes/shadow_probe.rs"
+
